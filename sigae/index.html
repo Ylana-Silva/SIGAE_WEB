@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SIGAE WEB</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- =================================================
+         MENU LATERAL
+    ================================================== -->
+
+    <aside>
+
+        <h1>
+            SIGAE
+            <small>WEB</small>
+        </h1>
+
+
+        <!-- Navegação entre as telas -->
+
+        <nav>
+
+            <button
+                type="button"
+                data-page="painel"
+            >
+                Painel
+            </button>
+
+            <button
+                type="button"
+                data-page="pacientes"
+            >
+                Pacientes
+            </button>
+
+            <button
+                type="button"
+                data-page="medicos"
+            >
+                Médicos
+            </button>
+
+            <button
+                type="button"
+                data-page="fila"
+            >
+                Fila
+            </button>
+
+            <button
+                type="button"
+                data-page="atendimentos"
+            >
+                Atendimentos
+            </button>
+
+            <button
+                type="button"
+                data-page="historico"
+            >
+                Histórico
+            </button>
+
+        </nav>
+
+
+        <!-- Informação do projeto -->
+
+        <p>
+            Simulação acadêmica
+
+            <br>
+
+            Dados fictícios
+        </p>
+
+    </aside>
+
+
+    <!-- =================================================
+         CONTEÚDO PRINCIPAL
+    ================================================== -->
+
+    <main>
+
+
+        <!-- =============================================
+             CABEÇALHO
+        ============================================== -->
+
+        <header>
+
+            <div>
+                <b>
+                    UNIDADE DE PRONTO ATENDIMENTO
+                </b>
+
+                <h2>
+                    Sistema Inteligente de Gerenciamento
+                    de Atendimentos
+                </h2>
+            </div>
+
+            <span>
+                ● Sistema ativo
+            </span>
+
+        </header>
+
+
+        <!-- =============================================
+             PAINEL INICIAL
+        ============================================== -->
+
+        <section
+            id="painel"
+            class="page active"
+        >
+
+            <h3>Painel inicial</h3>
+
+
+            <!-- Ferramentas de demonstração -->
+
+            <div class="tools">
+
+                <button
+                    id="demo"
+                    type="button"
+                >
+                    Carregar dados fictícios
+                </button>
+
+                <button
+                    id="limpar"
+                    class="danger"
+                    type="button"
+                >
+                    Limpar dados
+                </button>
+
+            </div>
+
+
+            <!-- Indicadores criados pelo JavaScript -->
+
+            <div
+                id="indicadores"
+                class="cards"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             PACIENTES E TRIAGEM
+        ============================================== -->
+
+        <section
+            id="pacientes"
+            class="page"
+        >
+
+            <h3>Pacientes e triagem</h3>
+
+
+            <!-- Cadastro do paciente -->
+
+            <form id="formPaciente">
+
+                <label for="pacienteNome">
+                    Nome
+
+                    <input
+                        id="pacienteNome"
+                        type="text"
+                        maxlength="100"
+                        required
+                    >
+                </label>
+
+
+                <label for="pacienteRisco">
+                    Risco
+
+                    <select
+                        id="pacienteRisco"
+                        required
+                    >
+
+                        <option value="">
+                            Selecione
+                        </option>
+
+                        <option value="1">
+                            Vermelho - Emergência
+                        </option>
+
+                        <option value="2">
+                            Laranja - Muito urgente
+                        </option>
+
+                        <option value="3">
+                            Amarelo - Urgente
+                        </option>
+
+                        <option value="4">
+                            Verde - Pouco urgente
+                        </option>
+
+                        <option value="5">
+                            Azul - Não urgente
+                        </option>
+
+                    </select>
+                </label>
+
+
+                <button type="submit">
+                    Cadastrar
+                </button>
+
+            </form>
+
+
+            <!-- Busca do paciente por ID -->
+
+            <div class="search">
+
+                <input
+                    id="buscaPaciente"
+                    type="number"
+                    min="1"
+                    placeholder="ID do paciente"
+                    aria-label="ID do paciente"
+                >
+
+                <button
+                    id="buscarPaciente"
+                    type="button"
+                >
+                    Buscar
+                </button>
+
+            </div>
+
+
+            <!-- Resultado da busca -->
+
+            <div id="resultadoPaciente">
+            </div>
+
+
+            <!-- Tabela dos pacientes -->
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Chegada</th>
+                            <th>Risco</th>
+                            <th>Situação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabPacientes">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             MÉDICOS
+        ============================================== -->
+
+        <section
+            id="medicos"
+            class="page"
+        >
+
+            <h3>Médicos clínicos</h3>
+
+
+            <!-- Cadastro do médico -->
+
+            <form id="formMedico">
+
+                <label for="medicoNome">
+                    Nome
+
+                    <input
+                        id="medicoNome"
+                        type="text"
+                        maxlength="100"
+                        required
+                    >
+                </label>
+
+
+                <label for="medicoRegistro">
+                    Registro fictício
+
+                    <input
+                        id="medicoRegistro"
+                        type="text"
+                        maxlength="30"
+                        placeholder="REG-FICT-001"
+                        required
+                    >
+                </label>
+
+
+                <label for="medicoEstado">
+                    Situação
+
+                    <select id="medicoEstado">
+
+                        <option value="disponivel">
+                            Disponível
+                        </option>
+
+                        <option value="indisponivel">
+                            Indisponível
+                        </option>
+
+                    </select>
+                </label>
+
+
+                <button type="submit">
+                    Cadastrar
+                </button>
+
+            </form>
+
+
+            <!-- Busca do médico por ID -->
+
+            <div class="search">
+
+                <input
+                    id="buscaMedico"
+                    type="number"
+                    min="1"
+                    placeholder="ID do médico"
+                    aria-label="ID do médico"
+                >
+
+                <button
+                    id="buscarMedico"
+                    type="button"
+                >
+                    Buscar
+                </button>
+
+            </div>
+
+
+            <!-- Resultado da busca -->
+
+            <div id="resultadoMedico">
+            </div>
+
+
+            <!-- Tabela dos médicos -->
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Registro</th>
+                            <th>Situação</th>
+                            <th>Concluídas</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabMedicos">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Ordem de distribuição dos médicos -->
+
+            <h3>
+                Ordem dos médicos disponíveis
+            </h3>
+
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Posição</th>
+                            <th>Médico</th>
+                            <th>Concluídas</th>
+                            <th>Última atribuição</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabFilaMedicos">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             FILA PRIORITÁRIA
+        ============================================== -->
+
+        <section
+            id="fila"
+            class="page"
+        >
+
+            <h3>Fila prioritária</h3>
+
+
+            <button
+                id="chamarFila"
+                type="button"
+            >
+                Chamar paciente prioritário
+            </button>
+
+
+            <p class="info">
+                Ordem: menor risco, menor horário de
+                chegada e menor ID.
+            </p>
+
+
+            <!-- Tabela da fila -->
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Posição</th>
+                            <th>ID</th>
+                            <th>Paciente</th>
+                            <th>Chegada</th>
+                            <th>Risco</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabFila">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             ATENDIMENTOS SIMULTÂNEOS
+        ============================================== -->
+
+        <section
+            id="atendimentos"
+            class="page"
+        >
+
+            <h3>Atendimentos simultâneos</h3>
+
+
+            <button
+                id="chamarAtendimento"
+                type="button"
+            >
+                Chamar próximo
+            </button>
+
+
+            <!-- Atendimentos criados pelo JavaScript -->
+
+            <div
+                id="ativos"
+                class="grid"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             HISTÓRICO E CONSULTAS
+        ============================================== -->
+
+        <section
+            id="historico"
+            class="page"
+        >
+
+            <h3>Histórico e consultas</h3>
+
+
+            <!-- Busca do atendimento por ID -->
+
+            <div class="search">
+
+                <input
+                    id="buscaAtendimento"
+                    type="number"
+                    min="1"
+                    placeholder="ID do atendimento"
+                    aria-label="ID do atendimento"
+                >
+
+                <button
+                    id="buscarAtendimento"
+                    type="button"
+                >
+                    Buscar
+                </button>
+
+            </div>
+
+
+            <!-- Resultado da busca -->
+
+            <div id="resultadoAtendimento">
+            </div>
+
+
+            <!-- Tabela do histórico -->
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Paciente</th>
+                            <th>Médico</th>
+                            <th>Início</th>
+                            <th>Fim</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabHistorico">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Quantidade concluída pelos médicos -->
+
+            <h3>
+                Quantidade concluída por médico
+            </h3>
+
+
+            <div
+                id="quantidadeMedicos"
+                class="cards"
+            >
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================================
+         MENSAGEM TEMPORÁRIA
+    ================================================== -->
+
+    <div
+        id="mensagem"
+        role="status"
+        aria-live="polite"
+    >
+    </div>
+
+    <script src="js/structures.js"></script>
+
+    <script src="js/sigae.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

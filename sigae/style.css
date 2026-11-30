@@ -1,0 +1,624 @@
+/* ======================================================
+   VARIÁVEIS DE CORES
+====================================================== */
+
+:root {
+    --navy: #071c31;
+    --blue: #1e85ec;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --line: #dde6ef;
+    --text: #172536;
+}
+
+
+/* ======================================================
+   CONFIGURAÇÕES GERAIS
+====================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+
+/* ======================================================
+   MENU LATERAL
+====================================================== */
+
+aside {
+    position: fixed;
+
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 0;
+
+    width: 230px;
+
+    padding: 24px 14px;
+
+    background: linear-gradient(
+        #092b4c,
+        #0e3c68
+    );
+
+    color: #ffffff;
+}
+
+
+/* Título do sistema */
+
+aside h1 {
+    margin: 0 10px 24px;
+}
+
+
+/* Palavra WEB ao lado de SIGAE */
+
+aside small {
+    color: #8ed4ff;
+}
+
+
+/* Texto no rodapé da barra lateral */
+
+aside p {
+    position: absolute;
+
+    bottom: 15px;
+
+    color: #afd0e9;
+}
+
+
+/* ======================================================
+   NAVEGAÇÃO
+====================================================== */
+
+nav {
+    display: grid;
+
+    gap: 7px;
+}
+
+
+/* Botões do menu lateral */
+
+nav button {
+    background: transparent;
+
+    text-align: left;
+}
+
+
+/* ======================================================
+   CONTEÚDO PRINCIPAL
+====================================================== */
+
+main {
+    margin-left: 230px;
+}
+
+
+/* ======================================================
+   CABEÇALHO
+====================================================== */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px 30px;
+
+    border-bottom: 1px solid var(--line);
+
+    background: #ffffff;
+}
+
+
+/* Texto pequeno acima do título */
+
+header b {
+    color: var(--blue);
+
+    font-size: 11px;
+}
+
+
+/* Título principal */
+
+header h2 {
+    margin: 6px 0 0;
+}
+
+
+/* Indicador de sistema ativo */
+
+header span {
+    color: #16775f;
+}
+
+
+/* ======================================================
+   PÁGINAS DO SISTEMA
+====================================================== */
+
+.page {
+    display: none;
+
+    max-width: 1250px;
+
+    margin: auto;
+    padding: 26px;
+}
+
+
+/* Página que está sendo exibida */
+
+.page.active {
+    display: block;
+}
+
+
+/* Títulos das páginas */
+
+.page h3 {
+    color: var(--navy);
+}
+
+
+/* ======================================================
+   BOTÕES
+====================================================== */
+
+button {
+    padding: 10px 14px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: var(--blue);
+    color: #ffffff;
+
+    cursor: pointer;
+}
+
+
+/* Botões de cancelamento ou exclusão */
+
+.danger {
+    background: #bd342d;
+}
+
+
+/* Botões de conclusão */
+
+.success {
+    background: #198754;
+}
+
+
+/* Botões secundários */
+
+.secondary {
+    background: #596b7d;
+}
+
+
+/* ======================================================
+   FORMULÁRIOS, FERRAMENTAS E BUSCAS
+====================================================== */
+
+form,
+.tools,
+.search {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 16px;
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 6px 20px #15395b12;
+}
+
+
+/* ======================================================
+   RÓTULOS DOS CAMPOS
+====================================================== */
+
+label {
+    display: grid;
+
+    min-width: 210px;
+
+    gap: 5px;
+
+    font-weight: bold;
+}
+
+
+/* ======================================================
+   CAMPOS DE FORMULÁRIO
+====================================================== */
+
+input,
+select,
+textarea {
+    padding: 10px;
+
+    border: 1px solid #b9c7d5;
+    border-radius: 8px;
+
+    font: inherit;
+}
+
+
+/* ======================================================
+   CARTÕES E GRADE DE ATENDIMENTOS
+====================================================== */
+
+.cards,
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(190px, 1fr)
+        );
+
+    gap: 14px;
+}
+
+
+/* Cartão do painel e cartão de atendimento */
+
+.card,
+.atendimento {
+    padding: 17px;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 6px 20px #15395b12;
+}
+
+
+/* Número exibido nos cartões */
+
+.card strong {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 28px;
+}
+
+
+/* ======================================================
+   CONTÊINER DAS TABELAS
+====================================================== */
+
+.scroll {
+    overflow: auto;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 6px 20px #15395b12;
+}
+
+
+/* ======================================================
+   TABELAS
+====================================================== */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+/* Células do cabeçalho e dos dados */
+
+th,
+td {
+    padding: 11px;
+
+    border-bottom:
+        1px solid var(--line);
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+
+/* Cabeçalho das tabelas */
+
+th {
+    background: #eaf3fb;
+}
+
+
+/* ======================================================
+   ETIQUETAS DE CLASSIFICAÇÃO DE RISCO
+====================================================== */
+
+.risco {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    color: #ffffff;
+
+    font-weight: bold;
+}
+
+
+/* Risco 1: vermelho, emergência */
+
+.r1 {
+    background: #c62828;
+}
+
+
+/* Risco 2: laranja, muito urgente */
+
+.r2 {
+    background: #ed6c02;
+}
+
+
+/* Risco 3: amarelo, urgente */
+
+.r3 {
+    background: #e3aa00;
+    color: #222222;
+}
+
+
+/* Risco 4: verde, pouco urgente */
+
+.r4 {
+    background: #2e7d32;
+}
+
+
+/* Risco 5: azul, não urgente */
+
+.r5 {
+    background: #1565c0;
+}
+
+
+/* ======================================================
+   INFORMAÇÕES E RESULTADOS DE BUSCAS
+====================================================== */
+
+.info,
+.resultado {
+    padding: 12px;
+
+    border-left:
+        4px solid var(--blue);
+
+    background: #e8f3ff;
+}
+
+
+/* ======================================================
+   CAMPO DE OBSERVAÇÃO DO ATENDIMENTO
+====================================================== */
+
+.atendimento textarea {
+    width: 100%;
+    min-height: 80px;
+}
+
+
+/* ======================================================
+   GRUPO DE BOTÕES DE AÇÃO
+====================================================== */
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* ======================================================
+   MENSAGEM TEMPORÁRIA
+====================================================== */
+
+#mensagem {
+    position: fixed;
+
+    right: 18px;
+    bottom: 18px;
+
+    display: none;
+
+    padding: 13px 17px;
+
+    border-radius: 9px;
+
+    background: #163653;
+    color: #ffffff;
+}
+
+
+/* ======================================================
+   RESPONSIVIDADE PARA CELULARES E TABLETS
+====================================================== */
+
+@media (max-width: 700px) {
+
+    /* Menu deixa de ficar fixo */
+
+    aside {
+        position: static;
+
+        width: auto;
+    }
+
+
+    /* Esconde o texto inferior do menu */
+
+    aside p {
+        display: none;
+    }
+
+
+    /* Organiza o menu em três colunas */
+
+    nav {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+
+    /* Remove a margem reservada ao menu lateral */
+
+    main {
+        margin: 0;
+    }
+
+
+    /* Reduz o espaçamento do cabeçalho */
+
+    header {
+        padding: 16px;
+    }
+
+
+    /* Reduz o espaçamento das páginas */
+
+    .page {
+        padding: 14px;
+    }
+
+
+    /* Formulários ficam em uma coluna */
+
+    form {
+        display: grid;
+    }
+
+
+    /* Remove a largura mínima dos campos */
+
+    label {
+        min-width: 0;
+    }
+
+
+    /* Atendimentos ficam em uma coluna */
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ======================================================
+   EFEITOS AO PASSAR O MOUSE
+====================================================== */
+
+nav button,
+button,
+tbody tr,
+.card,
+.atendimento {
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Opções do menu lateral */
+
+nav button:hover {
+    background: rgba(255, 255, 255, 0.15);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.18);
+
+    transform: translateX(4px);
+}
+
+
+/* Opção atualmente selecionada */
+
+nav button.active {
+    background: rgba(255, 255, 255, 0.22);
+
+    box-shadow:
+        inset 4px 0 #8ed4ff,
+        0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Botões gerais */
+
+button:hover {
+    filter: brightness(0.92);
+
+    box-shadow:
+        0 5px 14px rgba(20, 115, 210, 0.28);
+
+    transform: translateY(-1px);
+}
+
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* Linhas das tabelas */
+
+tbody tr:hover {
+    background: #f0f7ff;
+
+    box-shadow:
+        inset 4px 0 var(--blue);
+}
+
+
+/* Cartões e atendimentos */
+
+.card:hover,
+.atendimento:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(21, 57, 91, 0.18);
+}
